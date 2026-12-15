@@ -6,13 +6,13 @@ Pet grooming and care web app: book services, manage your pets and appointments,
 ## Team
 | Member | Student ID | Main contribution |
 |---|---|---|
-| _Member 1 name_ | _ID_ | Authentication, MongoDB connection, backend setup, login/signup |
-| _Member 2 name_ | _ID_ | Services model + CRUD API, seed data, landing page services |
-| _Member 3 name_ | _ID_ | Pets API + My Pets page |
-| _Member 4 name_ | _ID_ | Appointment creation + Booking page |
-| _Member 5 name_ | _ID_ | User profile API + My Account page |
-| _Member 6 name_ | _ID_ | Services listing, details and manage pages |
-| _Member 7 name_ | _ID_ | My Appointments + appointment management |
+| _Member 1 | Authentication, MongoDB connection, backend setup, login/signup |
+| _Member 2 | Services model + CRUD API, seed data, landing page services |
+| _Member 3 | Pets API + My Pets page |
+| _Member 4 | Appointment creation + Booking page |
+| _Member 5 | User profile API + My Account page |
+| _Member 6 | Services listing, details and manage pages |
+| _Member 7 | My Appointments + appointment management |
 
 ## Tech stack
 - **Frontend:** HTML, CSS, vanilla JavaScript (`fetch`)
