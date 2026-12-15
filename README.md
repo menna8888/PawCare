@@ -69,6 +69,3 @@ To manage services, log in with the admin account (the email in `ADMIN_EMAILS`) 
 
 _Each member: add your routes here (pets, appointments, users/me...)._
 Details of the services API: [docs/services-api.md](docs/services-api.md).
-
-## Screenshots
-_Add screenshots of the main pages (light and dark)._
