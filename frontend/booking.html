@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Now – PawCare</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pawcare-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/my-appointments.css">
+<link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="wrap">
+    <nav class="util" aria-label="Account">
+      <span id="hello"></span><a href="login.html" id="authLink">Log In</a><a href="my-pets.html">My Pets</a>
+      <a href="my-appointments.html">My Appointments</a><a href="my-account.html">My Account</a>
+    </nav>
+    <div class="main-nav">
+      <a href="index.html" class="logo">PawCare</a>
+      <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="pet-care-guide.html">Care Guide</a><a href="index.html#contact">Contact</a></nav>
+      <a href="booking.html" class="btn-white" aria-current="page">Book Now</a>
+    </div>
+    <div class="hero-text">
+      <h1>Book A Visit</h1>
+      <p>Choose a service, pick a time and confirm.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <h2>You need to log in first</h2>
+      <p>Log in to book a visit for your pet.</p>
+      <a class="btn-dark" href="login.html">Log in</a>
+      <small>New here? <a href="signup.html"><u>Create an account</u></a></small>
+    </div>
+  </section>
+
+  <form id="app" class="book" novalidate hidden>
+    <div class="steps">
+      <fieldset>
+        <legend>1. Choose a service</legend>
+        <div class="services" id="services"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Who is visiting?</legend>
+        <div class="chips" id="pets"></div>
+        <div class="newpet" id="newPet" hidden>
+          <label>Pet name<input class="field" id="npName" maxlength="30" placeholder="e.g. Bella"></label>
+          <label>Type<select class="field" id="npType"><option>Dog</option><option>Cat</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Pick a date and time</legend>
+        <div class="when">
+          <label>Date<input class="field" id="date" type="date"></label>
+          <label>Groomer<select class="field" id="groomer"><option value="">No preference</option></select></label>
+        </div>
+        <div class="slots" id="slots" aria-label="Available times"></div>
+        <p class="hint" id="slotHint"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Notes and payment</legend>
+        <label>Anything we should know? (optional)<textarea class="field" id="notes" maxlength="200" placeholder="Allergies, temperament, coat condition"></textarea></label>
+        <div class="chips pay">
+          <label><input type="radio" name="pay" value="At the salon" checked><span>Pay at the salon (cash or card)</span></label>
+          <label><input type="radio" name="pay" value="Online"><span>Pay online by card</span></label>
+        </div>
+        <p class="hint" id="payHint" hidden>Demo site: no card details are collected and nothing is charged.</p>
+      </fieldset>
+    </div>
+
+    <aside class="summary" aria-live="polite">
+      <h2>Your visit</h2>
+      <dl>
+        <div><dt>Service</dt><dd id="oService">—</dd></div>
+        <div><dt>Pet</dt><dd id="oPet">—</dd></div>
+        <div><dt>When</dt><dd id="oWhen">—</dd></div>
+        <div><dt>Groomer</dt><dd id="oGroomer">—</dd></div>
+        <div><dt>Payment</dt><dd id="oPay">—</dd></div>
+      </dl>
+      <div class="total"><span>Total</span><b id="oTotal">0 EGP</b></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn-dark" type="submit">Confirm booking</button>
+      <small>Free cancellation up to 24 hours before your visit.</small>
+    </aside>
+  </form>
+
+  <section id="done" class="gate" hidden>
+    <div class="gate-card">
+      <h2 tabindex="-1" id="doneTitle">Booking received</h2>
+      <p id="doneText"></p>
+      <a class="btn-dark" href="my-appointments.html">View my appointments</a>
+      <small><a href="booking.html"><u>Book another visit</u></a></small>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="index.html" class="logo dark-text">PawCare</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+    <ul><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexandria%2C+Egypt" target="_blank" rel="noopener noreferrer">Locations</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+    <ul><li><b>Contact Info</b></li><li>+20 123 456 789</li><li>Alexandria, Egypt</li></ul>
+  </div>
+  <div class="copy"><div class="wrap">© 2026 PawCare. All Rights Reserved.</div></div>
+</footer>
+</div>
+
+<button id="theme" class="theme" aria-label="Toggle dark mode">🌙</button>
+<script src="js/booking.js"></script>
+<script src="js/session-ui.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>

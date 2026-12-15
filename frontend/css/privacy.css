@@ -1,0 +1,121 @@
+/* PawCare – Privacy Policy page.
+   Loaded after style.css: reuses its colour variables, fonts, .logo, .navbtn, .nav-toggle,
+   .eyebrow, footer (.f-col, .f-info, .copy, .socials), .theme-toggle and .toast.
+   This page uses normal document flow (no Figma absolute positioning). */
+
+/* style.css sets header/section/footer to display:contents for the home page — undo that here */
+.pp header,.pp section,.pp footer{display:block}
+.pp{line-height:1.6}
+
+.pp-skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--org);color:#1D1D1D;padding:10px 16px;font:600 14px var(--mf)}
+.pp-skip:focus{top:12px}
+
+/* ---- header ---- */
+.pp-header{position:relative;background:#23262D;color:#fff}
+.pp-bar{position:relative;max-width:1280px;margin:0 auto;padding:22px 59px;display:flex;align-items:center;gap:24px;border-bottom:1px solid rgba(255,255,255,.14)}
+.pp-bar .logo{flex:none}
+.pp-nav{display:flex;gap:clamp(22px,3.6vw,52px);margin:0 auto}
+.pp-nav a{font:400 22px/25px 'EB Garamond',Georgia,serif;letter-spacing:-.44px;color:#fff;white-space:nowrap}
+.pp-nav a:hover{color:var(--org)}
+.pp-nav .mo{display:none}
+.pp-bar .navbtn{flex:none;width:99px}
+.pp-hero{max-width:1280px;margin:0 auto;padding:64px 59px 72px;text-align:center}
+.pp-hero h1{margin:6px 0 12px;font:700 46px/1.15 var(--rf);letter-spacing:1px;color:#fff}
+.pp-updated{font:500 15px/1.6 var(--mf);color:#fff;opacity:.8}
+
+/* ---- layout ---- */
+.pp-main{max-width:1160px;margin:0 auto;padding:72px 40px 96px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;align-items:start}
+
+/* table of contents */
+.pp-toc{position:sticky;top:28px}
+.pp-toc__title{margin-bottom:14px;font:400 14px/28px var(--raf);letter-spacing:2.6px;text-transform:uppercase;color:var(--org)}
+.pp-toc ol{list-style:none;counter-reset:toc;border-left:1px solid var(--dot)}
+.pp-toc li{counter-increment:toc}
+.pp-toc a{display:block;padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;font:500 14px/1.45 var(--mf);color:var(--tx);opacity:.75;transition:opacity .2s,border-color .2s,color .2s}
+.pp-toc a::before{content:counter(toc) ". "}
+.pp-toc a:hover{opacity:1;color:var(--org);border-left-color:var(--org)}
+
+/* policy text */
+.pp-body{max-width:760px;font:400 16px/1.9 var(--mf);color:var(--tx)}
+.pp-body section{padding-top:8px;margin-bottom:44px;scroll-margin-top:24px}
+.pp-body h2{margin-bottom:14px;font:700 26px/1.3 var(--rf);color:var(--tx)}
+.pp-body h3{margin:22px 0 8px;font:700 17px/1.4 var(--rf);color:var(--tx)}
+.pp-body p{margin-bottom:14px}
+.pp-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--org);text-underline-offset:3px}
+.pp-body a:hover{color:var(--org)}
+.pp-body strong{font-weight:700}
+.pp-list{list-style:none;margin-bottom:14px}
+.pp-list li{position:relative;padding-left:22px;margin-bottom:10px}
+.pp-list li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;background:var(--org)}
+
+/* "short version" box */
+.pp-summary{display:flex;gap:20px;padding:26px 28px;margin-bottom:52px;background:var(--soft);border-left:4px solid var(--org);border-radius:4px}
+.pp-summary>.ic{font-size:34px;color:var(--icon);stroke-width:1.5;margin-top:2px}
+.pp-summary h2{font-size:22px;margin-bottom:10px}
+.pp-summary ul{list-style:none}
+.pp-summary li{position:relative;padding-left:20px;margin-bottom:6px;font-size:15px;line-height:1.75}
+.pp-summary li::before{content:"✓";position:absolute;left:0;color:var(--org);font-weight:700}
+
+/* cookies table */
+.pp-table-wrap{overflow-x:auto;margin:6px 0 18px;border:1px solid var(--dot);border-radius:4px}
+.pp-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.pp-table th,.pp-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--dot)}
+.pp-table th{background:var(--soft);font-weight:700}
+.pp-table tr:last-child td{border-bottom:0}
+.pp-table code{font:600 13px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:3px;white-space:nowrap}
+
+/* contact list */
+.pp-contact{list-style:none}
+.pp-contact li{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.pp-contact .ic{font-size:18px;color:var(--org)}
+
+.pp-note{margin-top:8px;padding-top:22px;border-top:1px solid var(--dot);font-size:13px;line-height:1.6;opacity:.6}
+
+/* ---- footer (always light, like the home page) ---- */
+.pp-footer{background:#fff;padding:0}
+.pp-footer__top{max-width:1280px;margin:0 auto;padding:40px 70px 18px;display:grid;grid-template-columns:200px auto auto auto auto;gap:32px;justify-content:space-between;align-items:start}
+.pp-footer .f-logo{line-height:1}
+.pp-footer__bar{background:var(--bar);padding:23px 70px}
+.pp-footer__bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pp-footer .f-col a[aria-current="page"]{color:var(--org)}
+
+/* ---- tablet ---- */
+@media(max-width:1100px){
+ .pp-bar{padding:20px 32px}
+ .pp-main{grid-template-columns:200px minmax(0,1fr);gap:40px;padding:56px 32px 80px}
+ .pp-footer__top{grid-template-columns:repeat(3,auto);padding:40px 32px 18px}
+ .pp-footer .f-logo{grid-column:1/-1}
+ .pp-footer__bar{padding:20px 32px}
+}
+
+/* ---- mobile (≤ 820px), matches the home page breakpoint ---- */
+@media(max-width:820px){
+ .pp header,.pp section,.pp footer{padding:0}
+ .pp-bar{padding:0 20px;height:72px;gap:12px}
+ .pp-bar .navbtn{margin-left:auto;width:auto}
+ .pp-nav{position:absolute;top:72px;left:0;right:0;z-index:10;margin:0;flex-direction:column;gap:0;background:#23262D;padding:8px 20px 14px;display:none}
+ .pp-nav.open{display:flex}
+ .pp-nav a{padding:12px 0}
+ .pp-nav .mo{display:block;border-top:1px solid rgba(255,255,255,.12)}
+ .pp-hero{padding:44px 20px 52px}
+ .pp-hero h1{font-size:34px}
+ .pp-main{display:block;padding:36px 20px 64px}
+ .pp-toc{position:static;margin-bottom:36px;padding:18px 20px;background:var(--soft);border-radius:4px}
+ .pp-toc ol{border-left:0;columns:1}
+ .pp-toc a{padding:5px 0;border-left:0}
+ .pp-body{font-size:15px;line-height:1.8}
+ .pp-body section{margin-bottom:36px}
+ .pp-body h2{font-size:22px}
+ .pp-summary{flex-direction:column;gap:10px;padding:22px 20px;margin-bottom:40px}
+ .pp-footer__top{grid-template-columns:1fr 1fr;gap:6px 20px;padding:40px 20px 10px}
+ .pp-footer .f-logo{margin-bottom:14px}
+ .pp-footer__bar{flex-wrap:wrap;padding:18px 20px}
+}
+
+/* payment cards (online / at the salon) */
+.pp-pay{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 10px}
+.pp-pay__card{padding:22px 22px 8px;background:var(--soft);border-radius:4px;border-top:3px solid var(--org)}
+.pp-pay__card h3{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.pp-pay__card h3 .ic{font-size:22px;color:var(--org)}
+.pp-pay__card .pp-list li{font-size:15px;line-height:1.7}
+@media(max-width:1000px){.pp-pay{grid-template-columns:1fr}}

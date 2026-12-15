@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account – PawCare</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pawcare-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/my-appointments.css">
+<link rel="stylesheet" href="css/my-pets.css">
+<link rel="stylesheet" href="css/my-account.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="wrap">
+    <nav class="util" aria-label="Account">
+      <span id="hello"></span><a href="login.html" id="authLink">Log In</a><a href="my-pets.html">My Pets</a>
+      <a href="my-appointments.html">My Appointments</a><a href="my-account.html" aria-current="page">My Account</a>
+    </nav>
+    <div class="main-nav">
+      <a href="index.html" class="logo">PawCare</a>
+      <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="pet-care-guide.html">Care Guide</a><a href="index.html#contact">Contact</a></nav>
+      <a href="booking.html" class="btn-white">Book Now</a>
+    </div>
+    <div class="hero-text">
+      <h1>My Account</h1>
+      <p>Manage your details, password and reminders.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <h2>You need to log in first</h2>
+      <p>Your account details are private. Log in to view and manage them.</p>
+      <a class="btn-dark" href="login.html">Log in</a>
+      <small>No account yet? <a href="signup.html"><u>Sign up</u></a></small>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="profile-card" aria-label="Profile summary">
+      <div class="avatar big" id="initial" aria-hidden="true"></div>
+      <div class="who"><h2 id="pName"></h2><p id="pEmail"></p></div>
+      <div class="mini-stats">
+        <div class="stat"><b id="sPets">0</b><span>Pets</span></div>
+        <div class="stat"><b id="sUp">0</b><span>Upcoming visits</span></div>
+        <div class="stat"><b id="sAll">0</b><span>Total visits</span></div>
+      </div>
+    </section>
+
+    <div class="acc-grid">
+      <section class="panel" aria-labelledby="h-prof">
+        <h3 id="h-prof">Personal details</h3>
+        <form id="profileForm" novalidate>
+          <label for="aName">Full name</label>
+          <input class="field" id="aName" maxlength="60" autocomplete="name">
+          <label for="aEmail">Email address</label>
+          <input class="field" id="aEmail" type="email" disabled aria-describedby="emailHint">
+          <small id="emailHint">Your email is your login, so it can’t be changed.</small>
+          <label for="aPhone">Phone number</label>
+          <input class="field" id="aPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+20 100 000 0000">
+          <p class="err" id="profErr" role="alert"></p>
+          <button class="btn-dark" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="h-pw">
+        <h3 id="h-pw">Change password</h3>
+        <form id="pwForm" novalidate>
+          <label for="pwOld">Current password</label>
+          <input class="field" id="pwOld" type="password" autocomplete="current-password">
+          <label for="pwNew">New password</label>
+          <input class="field" id="pwNew" type="password" autocomplete="new-password" placeholder="6+ chars, A-Z, 0-9, symbol">
+          <label for="pwNew2">Confirm new password</label>
+          <input class="field" id="pwNew2" type="password" autocomplete="new-password">
+          <label class="check"><input type="checkbox" id="showPw"> Show passwords</label>
+          <p class="err" id="pwErr" role="alert"></p>
+          <button class="btn-dark" type="submit">Update password</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="h-pref">
+        <h3 id="h-pref">Reminders</h3>
+        <p class="hint">Choose what PawCare should remind you about.</p>
+        <ul class="prefs">
+          <li><label class="switch"><input type="checkbox" data-pref="visit"><span class="track"></span><span class="lbl"><b>Visit reminders</b><small>A nudge before each appointment</small></span></label></li>
+          <li><label class="switch"><input type="checkbox" data-pref="vaccine"><span class="track"></span><span class="lbl"><b>Vaccine reminders</b><small>When a pet’s yearly vaccine is coming up</small></span></label></li>
+          <li><label class="switch"><input type="checkbox" data-pref="offers"><span class="track"></span><span class="lbl"><b>Offers &amp; news</b><small>Occasional deals and care tips</small></span></label></li>
+        </ul>
+      </section>
+
+      <section class="panel danger-zone" aria-labelledby="h-del">
+        <h3 id="h-del">Danger zone</h3>
+        <p class="hint">Deleting your account removes your login, pets, appointments and settings from this browser. This can’t be undone.</p>
+        <div class="acts"><button type="button" id="logoutBtn">Log out</button><button type="button" class="danger" id="delBtn">Delete account</button></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<section class="cta wrap">
+  <p>Give your pet the care they deserve. Book a visit today and let our team take care of the rest.</p>
+  <a href="booking.html" class="btn-dark">Book A Service</a>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="index.html" class="logo dark-text">PawCare</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+    <ul><li><a href="#">Contact Us</a></li><li><a href="#">Locations</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+    <ul><li><b>Contact Info</b></li><li>+20 123 456 789</li><li>Alexandria, Egypt</li></ul>
+  </div>
+  <div class="copy"><div class="wrap">© 2026 PawCare. All Rights Reserved.</div></div>
+</footer>
+</div>
+
+<button id="theme" class="theme" aria-label="Toggle dark mode">🌙</button>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div id="mBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/auth.js"></script>
+<script src="js/my-account.js"></script>
+<script src="js/session-ui.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>

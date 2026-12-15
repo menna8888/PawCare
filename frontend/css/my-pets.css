@@ -1,0 +1,21 @@
+.pets-stats{grid-template-columns:repeat(3,1fr)}
+.pets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;min-height:260px}
+.pet{background:var(--card);display:flex;flex-direction:column;animation:in .35s both;border-top:4px solid var(--accent)}
+.pet-head{display:flex;gap:18px;align-items:center;padding:24px 24px 8px}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-size:36px;flex:none}
+.pet-head h3{font-size:26px;line-height:1.2}
+.pet-head p{color:var(--mute);font-size:15px}
+.pet-body{padding:12px 24px 8px;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;flex:1}
+.pet-body div span{display:block;color:var(--mute);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+.pet-body div b{font-weight:600;font-size:15px}
+.pet-body .full{grid-column:1/-1}
+.pet-body .notes{color:var(--mute);font-size:14px;font-style:italic}
+.pet-tags{display:flex;gap:8px;flex-wrap:wrap;padding:8px 24px}
+.badge.due{background:var(--warnbg);color:var(--warn)}
+.badge.over{background:var(--badbg);color:var(--bad)}
+.pet .acts{padding:16px 24px 22px;justify-content:flex-start;border-top:1px dashed var(--line);margin-top:12px}
+.sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.sheet textarea.field{min-height:80px;resize:vertical;font-family:Raleway,sans-serif}
+.sheet .err{margin-top:8px}
+.sheet select.field{appearance:auto}
+@media(max-width:640px){.pets-stats{grid-template-columns:1fr}.pets-grid{grid-template-columns:1fr}.sheet .row{grid-template-columns:1fr}.tabs{flex-wrap:wrap}}

@@ -1,0 +1,39 @@
+/* Loads after my-appointments.css and reuses its header, footer, buttons and colour variables. */
+.btn-white[aria-current]{background:var(--accent)}
+.book{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;margin:48px 0 72px}
+.steps{display:grid;gap:24px;min-width:0}
+.book fieldset{border:0;background:var(--card);padding:26px;min-width:0}
+.book legend{float:left;width:100%;font:700 22px 'Playfair Display',Georgia,serif;margin-bottom:18px}
+.book legend+*{clear:both}
+.book label{font-weight:600;font-size:14px}
+.book .field{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink)}
+.book textarea{min-height:90px;resize:vertical}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.services label,.chips label{position:relative;cursor:pointer}
+.services input,.chips input{position:absolute;opacity:0}
+.svc{display:flex;flex-direction:column;height:100%;background:var(--bg);border:2px solid transparent}
+.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc b{padding:8px 10px 0;font:700 15px 'Playfair Display',Georgia,serif}
+.svc small{padding:0 10px 10px;color:var(--mute);font-size:13px}
+.services input:checked+.svc,.chips input:checked+span{border-color:var(--accent)}
+.services input:focus-visible+.svc,.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{display:block;padding:11px 18px;background:var(--bg);border:2px solid transparent;font-weight:600}
+.newpet,.when{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.newpet{margin-top:16px}
+.book .slots{margin-top:18px}
+.book .slot{background:var(--bg)}
+.book .slot.on{background:var(--ink);color:var(--bg)}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+.pay{margin-top:16px}
+.summary{position:sticky;top:20px;background:var(--card);border-top:4px solid var(--accent);padding:26px}
+.summary h2{font-size:24px;margin-bottom:12px}
+.summary dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.summary dt{color:var(--mute)}.summary dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.total b{font:700 28px 'Playfair Display',Georgia,serif}
+.summary .btn-dark{width:100%}
+.summary small{display:block;color:var(--mute);margin-top:12px;text-align:center}
+#done{padding-bottom:96px}
+@media(max-width:1000px){.book{grid-template-columns:1fr}.summary{position:static}}
+@media(max-width:640px){.services{grid-template-columns:1fr 1fr}.newpet,.when{grid-template-columns:1fr}.book fieldset{padding:18px}}

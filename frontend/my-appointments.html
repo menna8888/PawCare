@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Appointments – PawCare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/my-appointments.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="wrap">
+    <nav class="util" aria-label="Account">
+      <span id="hello"></span><a href="login.html" id="authLink">Log In</a><a href="my-pets.html">My Pets</a>
+      <a href="my-appointments.html" aria-current="page">My Appointments</a><a href="my-account.html">My Account</a>
+    </nav>
+    <div class="main-nav">
+      <a href="index.html" class="logo">PawCare</a>
+      <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="pet-care-guide.html">Care Guide</a><a href="index.html#contact">Contact</a></nav>
+      <a href="booking.html" class="btn-white">Book Now</a>
+    </div>
+    <div class="hero-text">
+      <h1>My Appointments</h1>
+      <p>Every grooming visit for your pets, in one place.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <h2>You need to log in first</h2>
+      <p>Your appointments are private. Log in to view, reschedule or cancel them.</p>
+      <a class="btn-dark" href="login.html">Log in</a>
+    </div>
+  </section>
+  <div id="app" hidden>
+  <section class="stats" aria-label="Summary">
+    <div class="next-card">
+      <span class="eyebrow">Next visit</span>
+      <h2 id="nextTitle">—</h2>
+      <p id="nextMeta"></p>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+    <div class="stat"><b id="sUp">0</b><span>Upcoming</span></div>
+    <div class="stat"><b id="sDone">0</b><span>Completed</span></div>
+    <div class="stat"><b id="sSpent">0</b><span>EGP spent</span></div>
+  </section>
+
+  <section class="toolbar">
+    <div class="tabs" role="tablist">
+      <button role="tab" class="tab on" data-tab="upcoming">Upcoming <i id="cUp"></i></button>
+      <button class="tab" data-tab="past">Past <i id="cPast"></i></button>
+      <button class="tab" data-tab="cancelled">Cancelled <i id="cCan"></i></button>
+    </div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search service, pet or groomer" aria-label="Search appointments">
+      <select id="petF" aria-label="Filter by pet"><option value="">All pets</option></select>
+      <a href="booking.html" class="btn-dark">Book a service</a>
+    </div>
+  </section>
+
+  <div id="list" class="list"></div>
+  </div>
+</main>
+
+<section class="cta wrap">
+  <p>Give your pet the care they deserve. Book a visit today and let our team take care of the rest.</p>
+  <a href="booking.html" class="btn-dark">Book A Service</a>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="index.html" class="logo dark-text">PawCare</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+    <ul><li><a href="#">Contact Us</a></li><li><a href="#">Locations</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+    <ul><li><b>Contact Info</b></li><li>+20 123 456 789</li><li>Alexandria, Egypt</li></ul>
+  </div>
+  <div class="copy"><div class="wrap">© 2026 PawCare. All Rights Reserved.</div></div>
+</footer>
+</div>
+
+<button id="theme" class="theme" aria-label="Toggle dark mode">🌙</button>
+
+<div class="modal" id="modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div id="mBody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/my-appointments.js"></script>
+<script src="js/session-ui.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>

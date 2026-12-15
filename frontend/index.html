@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawCare – Your Pet Deserves the Best Care</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pawcare-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT&family=Playfair+Display:wght@700&family=Playfair+Display+SC&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="5" cy="11" rx="2.2" ry="3"/><ellipse cx="9.5" cy="5.8" rx="2.3" ry="3.2"/><ellipse cx="14.5" cy="5.8" rx="2.3" ry="3.2"/><ellipse cx="19" cy="11" rx="2.2" ry="3"/><path d="M12 11c-3.3 0-6 3.2-6 6 0 2 1.6 3 3.4 3 1 0 1.8-.5 2.6-.5s1.6.5 2.6.5c1.8 0 3.4-1 3.4-3 0-2.8-2.7-6-6-6z"/></g></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7C11.7 2.7 6.5 8.9 6.5 13a5.5 5.5 0 0 0 11 0c0-4.1-5.2-10.3-5.5-10.3z"/></symbol>
+ <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+ <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM7 10v10M11 10v10M15 10v10M19 10v10"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.8 1.1-1.1a5.5 5.5 0 0 0 0-7.7z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.6 1.6 7.2L12 17.8 5.7 21.4l1.6-7.2L2 9.6 9 9z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6.5 2.4-.8 4.9-1 7.9-1"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2-2C18 5.7 12 5.7 12 5.7s-6 0-8 .5a3 3 0 0 0-2 2C1.5 10 1.5 12 1.5 12s0 2 .5 3.8a3 3 0 0 0 2 2c2 .5 8 .5 8 .5s6 0 8-.5a3 3 0 0 0 2-2c.5-1.8.5-3.8.5-3.8s0-2-.5-3.8zM10 15V9l5 3-5 3z"/></symbol>
+</svg>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme"><span class="theme-toggle__icon" aria-hidden="true"></span></button>
+
+<div class="fit" id="fit">
+<div class="page" id="page">
+
+<!-- ============ HERO (0 – 785) ============ -->
+<section class="hero" id="home">
+ <div class="hero-bg bleed">
+  <img class="theme-img theme-img--light" src="assets/images/hero-light.jpg" alt="Golden retriever resting on a cozy bed">
+  <img class="theme-img theme-img--dark" src="assets/images/hero-dark.jpg" alt="Golden retriever resting on a cozy bed">
+  <i class="shade"></i>
+ </div>
+ <i class="a vignette" style="left:59px;top:289px"></i>
+ <header class="top">
+  <a href="index.html#home" class="a logo" style="left:59px;top:45px">PawCare</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="a toplinks" style="left:661px;top:12px;width:560px" aria-label="Account links">
+   <a href="#login" data-page="login">Log In</a>
+   <a href="#my-pets" data-page="my-pets">My Pets</a>
+   <a href="my-appointments.html">My Appointments</a>
+   <a href="#account" data-page="my-account">My Account</a>
+  </nav>
+  <nav class="a navl" id="navLinks" style="left:295px;top:58px" aria-label="Main navigation">
+   <a href="index.html#home" style="width:54px">Home</a>
+   <a href="index.html#about" style="width:63px">About</a>
+   <a href="index.html#services" style="width:76px">Services</a>
+   <a href="#guide" data-page="pet-care-guide" style="width:89px">Care Guide</a>
+   <a href="index.html#contact" style="width:73px">Contact</a>
+   <a class="mo" href="#login" data-page="login">Log In</a>
+   <a class="mo" href="#my-pets" data-page="my-pets">My Pets</a>
+   <a class="mo" href="#appointments" data-page="my-appointments">My Appointments</a>
+   <a class="mo" href="#account" data-page="my-account">My Account</a>
+  </nav>
+  <a href="#book" data-page="book-appointment" class="a navbtn" style="left:1122px;top:54px">Book Now</a>
+  <i class="a hline" style="left:59px;top:134px"></i>
+ </header>
+ <div class="hero-copy">
+  <h1 class="a" style="left:119px;top:337px">Give Your Pet The Best Care – Comfort, Style And Love</h1>
+  <p class="a" style="left:159.5px;top:398px">Professional grooming, bathing, trimming and nail care for happy pets</p>
+ </div>
+ <a href="index.html#about" class="a scroll" style="left:629px;top:728px" aria-label="Scroll down"><svg class="ic"><use href="#i-down"/></svg></a>
+</section>
+
+<!-- ============ ABOUT (885 – 1105) ============ -->
+<section class="about" id="about">
+ <div class="a badge" style="left:83px;top:908px;width:194px;height:143.7px">
+  <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+  <b>10</b><span>years of experience</span>
+ </div>
+ <p class="a eyebrow" style="left:333px;top:909px">About Us</p>
+ <h2 class="a h28" style="left:333px;top:954px;width:288px;height:126px">Who We Are – Caring For Happy Pets, One Paw At A Time</h2>
+ <p class="a about-p" style="left:677px;top:885px;width:519px;height:220px">At PawCare, we believe every pet deserves to feel loved, comfortable and well looked after. For more than ten years our trained groomers have combined gentle handling with pet-safe products to give dogs and cats a fresh, healthy look. From a relaxing bath to a careful trim and nail care, every visit is planned around your pet's size, coat and mood, so they leave happy and you leave worry-free.</p>
+</section>
+
+<!-- ============ SERVICE CARDS (1263 – 1636) ============ -->
+<section class="cards" id="services" aria-live="polite"><!-- cards are loaded from /api/services by js/main.js --></section>
+
+<!-- ============ AMENITIES GRID (1748 – 2358) ============ -->
+<section class="amen">
+ <p class="a eyebrow sm" style="left:80px;top:1756.29px">What We Offer</p>
+ <h2 class="a h22" style="left:80px;top:1802px;width:265px;height:74px">Care, Comfort, And Confidence For Every Pet</h2>
+ <div class="a arow r3" style="left:357px;top:1748px;width:846px">
+  <div class="am"><svg class="ic"><use href="#i-paw"/></svg><h3>Pet Grooming</h3><p>Full grooming for dogs and cats, tailored to every coat type.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-drop"/></svg><h3>Bathing</h3><p>Warm baths with gentle, pet-safe shampoo for clean, soft fur.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-brush"/></svg><h3>Brushing</h3><p>Thorough brushing that removes tangles and loose hair.</p></div>
+ </div>
+ <div class="a arow r4" style="left:70px;top:1975px;width:1139px">
+  <div class="am"><svg class="ic"><use href="#i-cut"/></svg><h3>Hair Trimming</h3><p>Careful, neat trims that keep your pet comfortable and stylish.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-check"/></svg><h3>Nail Care</h3><p>Safe nail clipping and paw care by trained, patient staff.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-heart"/></svg><h3>Ear Cleaning</h3><p>Gentle ear cleaning to prevent irritation and infections.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-star"/></svg><h3>Teeth Care</h3><p>Fresh breath and healthy gums with simple dental care.</p></div>
+ </div>
+ <div class="a arow r4" style="left:70px;top:2221px;width:1139px">
+  <div class="am"><svg class="ic"><use href="#i-shield"/></svg><h3>Flea Treatment</h3><p>Pet-safe products that protect your pet from fleas and ticks.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-leaf"/></svg><h3>Spa Massage</h3><p>A relaxing massage that helps nervous pets feel calm.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-clock"/></svg><h3>Quick Visits</h3><p>On-time appointments so your pet is never kept waiting.</p></div>
+  <div class="am"><svg class="ic"><use href="#i-cal"/></svg><h3>Easy Booking</h3><p>Choose a service, pick a time and confirm online in minutes.</p></div>
+ </div>
+</section>
+
+<!-- ============ FAQ (2491 – 2929) ============ -->
+<section class="faq" id="faq">
+ <img class="a faq-img" style="left:70px;top:2491px" width="471" height="438" loading="lazy" src="assets/images/faq.jpg" alt="Golden retriever and kitten sleeping together">
+ <p class="a eyebrow" style="left:590px;top:2491px">Why Choose Us</p>
+ <h2 class="a h28 one" style="left:590px;top:2540px;width:622px;height:32px">Unmatched Quality, Trust, And Service</h2>
+ <div class="a fq-list" style="left:588px;top:2596px;width:622px">
+  <div class="fq"><button class="fq-q" aria-expanded="false">What services do you offer?<svg class="ic"><use href="#i-down"/></svg></button><p>We offer grooming, bathing, hair trimming and nail care for dogs and cats.</p></div>
+  <div class="fq"><button class="fq-q" aria-expanded="false">Are the products safe for pets?<svg class="ic"><use href="#i-down"/></svg></button><p>We only use pet-safe products chosen for your pet's coat and skin. Tell us about any allergies when you book.</p></div>
+  <div class="fq"><button class="fq-q" aria-expanded="false">Do you accept cats and dogs?<svg class="ic"><use href="#i-down"/></svg></button><p>Yes. Our team is trained to care for both cats and dogs of every size.</p></div>
+  <div class="fq open"><button class="fq-q" aria-expanded="true">How can I book?<svg class="ic"><use href="#i-down"/></svg></button><p>Booking is easy through our website. Simply choose a service, select a date and time, and complete the booking in a few steps.</p></div>
+ </div>
+</section>
+
+<!-- ============ REVIEWS (3041 – 3430) ============ -->
+<section class="reviews">
+ <p class="a eyebrow" style="left:80px;top:3041px">Testimonials</p>
+ <h2 class="a h26" style="left:80px;top:3090px;width:302px;height:32px">What Our Clients Say</h2>
+ <button class="a rv-btn" id="revPrev" style="left:1115px;top:3080px" aria-label="Previous testimonials"><svg class="ic"><use href="#i-left"/></svg></button>
+ <button class="a rv-btn" id="revNext" style="left:1165px;top:3080px" aria-label="Next testimonials"><svg class="ic"><use href="#i-right"/></svg></button>
+ <div class="a rv-track" id="revTrack" style="left:80px;top:3146px;width:1120px" aria-live="polite"></div>
+ <div class="a dots" id="revDots" style="left:590px;top:3417px"></div>
+ <p class="a rv-note" style="left:80px;top:3440px;width:1120px">Sample testimonials for demonstration purposes only.</p>
+</section>
+
+<!-- ============ SLIDER (3508 – 4327) ============ -->
+<section class="slides" id="gallery">
+ <p class="a eyebrow" style="left:80px;top:3508px">Our Services</p>
+ <h2 class="a h26" style="left:80px;top:3557px;width:452px;height:32px">Explore Our Extensive Service Offerings</h2>
+ <p class="a slides-p" style="left:80px;top:3609px;width:1120px;height:54px">Browse the care we provide, from relaxing baths and gentle trims to nail care and full grooming sessions. Every service is carried out by trained staff using pet-safe products, so your pet stays calm and comfortable from start to finish.</p>
+ <div class="a stage" id="stage" style="left:0;top:3782px;width:1280px;height:545px">
+  <img class="s-main" id="sMain" width="663" height="467" alt="">
+  <button class="s-side s-right" id="sNext" aria-label="Next service"><img id="sR" width="663" height="467" alt=""></button>
+  <button class="s-side s-left" id="sPrev" aria-label="Previous service"><img id="sL" width="451" height="317" alt=""></button>
+  <h3 class="s-name" id="sName"></h3>
+  <i class="s-line"></i><i class="s-mark"></i>
+  <a class="s-find" href="index.html#contact">Find<br>Our Salon</a>
+ </div>
+</section>
+
+<!-- ============ CTA + FOOTER ============ -->
+<div class="a cta" style="left:112px;top:4446px;width:1056px;height:166px">
+ <p class="cta-p">Give your pet the care they deserve. Book a visit today and let our team take care of the rest.</p>
+ <a href="#book" data-page="book-appointment" class="cta-btn">Book A Service</a>
+</div>
+
+<footer id="contact">
+ <i class="foot-white bleed"></i>
+ <i class="foot-bar bleed"></i>
+ <a href="index.html#home" class="a f-logo" style="left:70px;top:4680px">PawCare</a>
+ <ul class="a f-col" style="left:302px;top:4650px"><li><a href="index.html#home">Home</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+ <ul class="a f-col" style="left:465px;top:4650px"><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexandria%2C+Egypt" target="_blank" rel="noopener noreferrer">Locations</a></li><li><a href="#privacy" data-page="privacy-policy">Privacy Policy</a></li></ul>
+ <div class="a f-info" style="left:673px;top:4650px">
+  <strong>Contact Info</strong>
+  <a href="tel:+20123456789"><svg class="ic"><use href="#i-phone"/></svg>+20 123 456 789</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Alexandria%2C+Egypt" target="_blank" rel="noopener noreferrer"><svg class="ic sm"><use href="#i-pin"/></svg>Alexandria, Egypt</a>
+ </div>
+ <ul class="a f-col" style="left:987px;top:4650px"><li><a href="mailto:hello@pawcare.com">hello@pawcare.com</a></li><li><a href="mailto:care@pawcare.com">care@pawcare.com</a></li><li><a href="mailto:book@pawcare.com">book@pawcare.com</a></li></ul>
+
+ <div class="fbar">
+ <p class="a copy" style="left:70px;top:4832px">© 2026 PawCare. All Rights Reserved.</p>
+ <div class="a socials" style="left:1083px;top:4824px">
+  <a href="https://www.facebook.com/aspca" target="_blank" rel="noopener noreferrer" aria-label="Facebook – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-fb"/></svg></a>
+  <a href="https://www.instagram.com/ASPCA" target="_blank" rel="noopener noreferrer" aria-label="Instagram – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-ig"/></svg></a>
+  <a href="https://www.youtube.com/user/aspca" target="_blank" rel="noopener noreferrer" aria-label="YouTube – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-yt"/></svg></a>
+ </div>
+ </div>
+</footer>
+
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/main.js"></script>
+<script src="js/session-ui.js"></script>
+</body>
+</html>

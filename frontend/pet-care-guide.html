@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Care Guide – PawCare</title>
+<meta name="description" content="Simple, friendly articles on grooming, bathing, nail care, health and nutrition for your cat or dog. Save your favorites.">
+<!-- Apply the saved theme BEFORE the page is drawn (no white flash) -->
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pawcare-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Playfair+Display+SC&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+<!-- style.css = shared colours/fonts (from the home page). guide.css = ONLY this page -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body class="gd">
+
+<!-- Icons used on this page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+ <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2-2C18 5.7 12 5.7 12 5.7s-6 0-8 .5a3 3 0 0 0-2 2C1.5 10 1.5 12 1.5 12s0 2 .5 3.8a3 3 0 0 0 2 2c2 .5 8 .5 8 .5s6 0 8-.5a3 3 0 0 0 2-2c.5-1.8.5-3.8.5-3.8s0-2-.5-3.8zM10 15V9l5 3-5 3z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" title="Switch theme"><span class="theme-toggle__icon" aria-hidden="true"></span></button>
+
+<!-- ============ HEADER ============ -->
+<header class="gd-header">
+ <div class="gd-bar">
+  <a href="index.html#home" class="logo">PawCare</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="gd-nav" id="navLinks" aria-label="Main navigation">
+   <a href="index.html#home">Home</a>
+   <a href="index.html#about">About</a>
+   <a href="index.html#services">Services</a>
+   <a href="pet-care-guide.html" aria-current="page">Care Guide</a>
+   <a href="index.html#contact">Contact</a>
+   <a class="mo" href="#login" data-page="login">Log In</a>
+   <a class="mo" href="#my-pets" data-page="my-pets">My Pets</a>
+   <a class="mo" href="#appointments" data-page="my-appointments">My Appointments</a>
+   <a class="mo" href="#account" data-page="my-account">My Account</a>
+  </nav>
+  <a href="#book" data-page="book-appointment" class="navbtn">Book Now</a>
+ </div>
+
+ <div class="gd-hero">
+  <p class="eyebrow">Care Guide</p>
+  <h1>Pet Care Guide</h1>
+  <p class="gd-hero__p">Short, friendly articles to help you look after your cat or dog. Save the ones you love and read them again anytime.</p>
+  <div class="gd-search">
+   <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+   <input id="gdSearch" type="search" placeholder="Search articles, e.g. nails, bath, shedding" aria-label="Search articles" autocomplete="off">
+  </div>
+ </div>
+</header>
+
+<!-- ============ ARTICLES ============ -->
+<main class="gd-main">
+ <div class="gd-toolbar">
+  <div class="gd-tabs" role="tablist" aria-label="Show">
+   <button class="gd-tab on" id="tabAll" role="tab" aria-selected="true">All Articles</button>
+   <button class="gd-tab" id="tabFav" role="tab" aria-selected="false">
+    <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> My Favorites <span class="gd-count" id="favCount">0</span>
+   </button>
+  </div>
+  <div class="gd-chips" id="gdChips" aria-label="Topics"></div>
+ </div>
+
+ <p class="gd-result" id="gdResult" aria-live="polite"></p>
+ <div class="gd-grid" id="gdGrid"></div>
+
+ <div class="gd-empty" id="gdEmpty" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg>
+  <h2 id="emptyTitle">Nothing here yet</h2>
+  <p id="emptyText"></p>
+ </div>
+</main>
+
+<!-- ============ ARTICLE POP-UP ============ -->
+<dialog class="gd-modal" id="gdModal" aria-labelledby="mTitle">
+ <button class="gd-modal__x" id="mClose" aria-label="Close article"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+ <img id="mImg" alt="">
+ <div class="gd-modal__body">
+  <div class="gd-meta"><span class="gd-tag" id="mTag"></span><span class="gd-time"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="mTime"></span></span></div>
+  <h2 id="mTitle"></h2>
+  <div id="mText"></div>
+  <button class="gd-btn" id="mFav" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Save to favorites</span></button>
+ </div>
+</dialog>
+
+<!-- ============ FOOTER (same content as the home page) ============ -->
+<footer class="gd-footer">
+ <div class="gd-footer__top">
+  <a href="index.html#home" class="f-logo">PawCare</a>
+  <ul class="f-col"><li><a href="index.html#home">Home</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+  <ul class="f-col"><li><a href="index.html#contact">Contact Us</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Alexandria%2C+Egypt" target="_blank" rel="noopener noreferrer">Locations</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+  <div class="f-info">
+   <strong>Contact Info</strong>
+   <a href="tel:+20123456789"><svg class="ic"><use href="#i-phone"/></svg>+20 123 456 789</a>
+   <a href="https://www.google.com/maps/search/?api=1&amp;query=Alexandria%2C+Egypt" target="_blank" rel="noopener noreferrer"><svg class="ic sm"><use href="#i-pin"/></svg>Alexandria, Egypt</a>
+  </div>
+  <ul class="f-col"><li><a href="mailto:hello@pawcare.com">hello@pawcare.com</a></li><li><a href="mailto:care@pawcare.com">care@pawcare.com</a></li><li><a href="mailto:book@pawcare.com">book@pawcare.com</a></li></ul>
+ </div>
+ <div class="gd-footer__bar">
+  <p class="copy">© 2026 PawCare. All Rights Reserved.</p>
+  <div class="socials">
+   <a href="https://www.facebook.com/aspca" target="_blank" rel="noopener noreferrer" aria-label="Facebook – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-fb"/></svg></a>
+   <a href="https://www.instagram.com/ASPCA" target="_blank" rel="noopener noreferrer" aria-label="Instagram – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-ig"/></svg></a>
+   <a href="https://www.youtube.com/user/aspca" target="_blank" rel="noopener noreferrer" aria-label="YouTube – ASPCA, animal welfare resource"><svg class="ic"><use href="#i-yt"/></svg></a>
+  </div>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="js/main.js"></script>   <!-- shared: theme button + mobile menu -->
+<script src="js/guide.js"></script>  <!-- only this page: articles, search, favorites -->
+<script src="js/session-ui.js"></script>
+</body>
+</html>
