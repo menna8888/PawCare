@@ -48,11 +48,8 @@ async function getServices(req, res) {
         const filter = {};
 
         if (category) {
-            const match = Service.CATEGORIES.find((c) => c.toLowerCase() === String(category).toLowerCase());
-            if (!match) {
-                return res.status(400).json({ message: `Unknown category. Use one of: ${Service.CATEGORIES.join(', ')}` });
-            }
-            filter.category = match;
+            // exact match, ignoring upper/lower case; unknown category -> empty list (200)
+            filter.category = { $regex: '^' + escapeRegex(String(category).trim().slice(0, 50)) + '$', $options: 'i' };
         }
 
         for (const [key, value] of [['available', available], ['featured', featured]]) {
