@@ -7,6 +7,7 @@ const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const serviceRoutes = require('./routes/serviceRoutes'); // Member 2
+const petRoutes = require('./routes/petRoutes'); // Member 3
 
 // Refuse to start with a missing/weak JWT secret (anyone could forge tokens otherwise)
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
@@ -36,8 +37,17 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Auth API routes
 app.use('/api/auth', authRoutes);
 
+// User profile API (Member 5)
+app.use('/api/users', require('./routes/userRoutes'));
+
 // Services API (Member 2)
 app.use('/api/services', serviceRoutes);
+
+// Pets API (Member 3)
+app.use('/api/pets', petRoutes);
+
+// Appointments API (Member 4 creates bookings; Member 7 can extend it)
+app.use('/api/appointments', require('./routes/appointmentRoutes'));
 
 // Admin check used by the services pages (Member 6)
 app.use('/api/admin', require('./routes/adminRoutes'));

@@ -64,6 +64,8 @@
           <small id="emailHint">Your email is your login, so it can’t be changed.</small>
           <label for="aPhone">Phone number</label>
           <input class="field" id="aPhone" type="tel" maxlength="20" autocomplete="tel" placeholder="+20 100 000 0000">
+          <label for="aAddress">Address</label>
+          <input class="field" id="aAddress" maxlength="200" autocomplete="street-address" placeholder="Street, city">
           <p class="err" id="profErr" role="alert"></p>
           <button class="btn-dark" type="submit">Save changes</button>
         </form>
@@ -96,7 +98,7 @@
 
       <section class="panel danger-zone" aria-labelledby="h-del">
         <h3 id="h-del">Danger zone</h3>
-        <p class="hint">Deleting your account removes your login, pets, appointments and settings from this browser. This can’t be undone.</p>
+        <p class="hint">Deleting your account permanently removes your login, pets and appointments from PawCare. This can’t be undone.</p>
         <div class="acts"><button type="button" id="logoutBtn">Log out</button><button type="button" class="danger" id="delBtn">Delete account</button></div>
       </section>
     </div>

@@ -1,4 +1,16 @@
+# Dependencies
 node_modules/
+backend/node_modules/
+
+# Environment secrets
 .env
-.idea/
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Logs and OS/editor files
+*.log
 .DS_Store
+.vscode/

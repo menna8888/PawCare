@@ -1,26 +1,39 @@
+/* Member 4: Booking page. Services, pets and appointments all come from / go to the API (MongoDB). */
 (() => {
   const $ = s => document.querySelector(s);
-  const SESSION_KEYS = ['pawcare-session', 'pawcare.user'];
-  const SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:30', '14:30', '16:00', '17:00']; // same as My Appointments
-  const GROOMERS = ['Nour Hassan', 'Omar Said', 'Mariam Adel'];
-  const SERVICES = [
-    ['Pet Grooming', 450, 'svc1.jpg'], ['Bathing', 300, 'svc2.jpg'], ['Hair Trimming', 280, 'svc3.jpg'], ['Nail Care', 120, 'svc4.jpg'],
-    ['Ear Cleaning', 90, 'guide-ear.jpg'], ['Teeth Care', 150, 'guide-dental.jpg'], ['Flea Treatment', 200, 'art-flea.svg'], ['Spa Massage', 350, 'dog-bath.jpg']
-  ];
-  // Same sample pets My Pets shows before anything is saved
-  const SAMPLE_PETS = [
-    { name: 'Max', species: 'Dog', breed: 'Golden Retriever' }, { name: 'Luna', species: 'Cat', breed: 'British Shorthair' },
-    { name: 'Coco', species: 'Dog', breed: 'Shih Tzu' }, { name: 'Milo', species: 'Cat', breed: 'Tabby' }
-  ];
-  const ICON = { Dog: '🐕', Cat: '🐈', Other: '🐾' };
+  const API_BASE = location.protocol === 'file:' ? 'http://localhost:5000' : '';
+  const ICON = { dog: '🐕', cat: '🐈', other: '🐾' };
 
-  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // local date
   const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
   const at = (date, time) => new Date(`${date}T${time}`);
   const fmtDate = d => new Date(`${d}T12:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   const fmtTime = t => new Date(`2000-01-01T${t}`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const idOf = o => String((o && (o._id || o.id)) || '');
+  const imgSrc = v => !v ? 'assets/images/svc1.jpg' : (/^(https?:)?\/\//.test(v) || String(v).includes('/') ? v : 'assets/images/' + v);
+  const listOf = (data, key) => Array.isArray(data) ? data : (data && Array.isArray(data[key]) ? data[key] : []);
+  const petIcon = p => ICON[String(p.species || '').toLowerCase()] || '🐾';
+
+  const getToken = () => { try { return localStorage.getItem('pawcare_token') || ''; } catch { return ''; } };
+  const getUser = () => {
+    for (const k of ['pawcare_user', 'pawcare-session']) {
+      try { const u = JSON.parse(localStorage.getItem(k)); if (u) return u; } catch {}
+    }
+    return null;
+  };
+
+  // One helper for every request: always returns { ok, status, data }, never throws.
+  async function api(path, options = {}) {
+    const headers = { Authorization: 'Bearer ' + getToken() };
+    if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+    try {
+      const res = await fetch(API_BASE + path, { method: options.method || 'GET', headers, body: options.body !== undefined ? JSON.stringify(options.body) : undefined });
+      return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+    } catch {
+      return { ok: false, status: 0, data: { message: 'Cannot reach the server. Make sure it is running and open the site from http://localhost:5000.' } };
+    }
+  }
 
   /* Theme */
   const root = document.documentElement, tbtn = $('#theme');
@@ -28,53 +41,30 @@
   setTheme(root.dataset.theme || 'light');
   tbtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
-  /* Session */
-  const user = SESSION_KEYS.map(read).find(Boolean);
+  /* Session: a real token is required now (the API rejects everything else) */
+  const user = getToken() ? (getUser() || {}) : null;
   $('#gate').hidden = !!user; $('#app').hidden = !user;
   if (!user) return;
   $('#hello').textContent = `Hi, ${user.name || (user.email || '').split('@')[0] || 'there'}`;
   $('#authLink').textContent = 'Log Out';
   $('#authLink').href = 'logout.html';
 
-  const uid = user.email || 'guest';
-  const apptKey = 'pawcare.appointments.' + uid;
-  const pets = read('pawcare.pets.' + uid) || SAMPLE_PETS;
-  const appts = () => read(apptKey) || [];
   const params = new URLSearchParams(location.search);
-  let time = '';
-
-  /* Build choices */
-  const wanted = params.get('service');
-  $('#services').innerHTML = SERVICES.map(([name, price, img]) =>
-    `<label><input type="radio" name="service" value="${name}" ${name === wanted ? 'checked' : ''}><span class="svc"><img src="assets/images/${img}" alt=""><b>${name}</b><small>${price} EGP</small></span></label>`).join('');
-
-  const wantedPet = params.get('pet');
-  const petChip = (value, text, on) => `<label><input type="radio" name="pet" value="${value}" ${on ? 'checked' : ''}><span>${text}</span></label>`;
-  $('#pets').innerHTML = pets.map((p, i) => petChip(i, `${ICON[p.species] || ICON.Other} ${esc(p.name)}`, p.name === wantedPet)).join('') +
-    petChip('new', '+ Another pet', !pets.length);
-
-  $('#groomer').innerHTML += GROOMERS.map(g => `<option>${g}</option>`).join('');
   const date = $('#date');
-  date.min = plus(0); date.max = plus(60);
-  date.value = SLOTS.some(t => at(plus(0), t) > new Date()) ? plus(0) : plus(1);
+  let SERVICES = [], PETS = [], SLOTS = [], GROOMERS = [];
+  let busy = [], myPets = [];   // from /api/appointments/availability for the chosen date
+  let time = '';
 
   /* State */
   const checked = n => document.querySelector(`input[name="${n}"]:checked`);
-  const service = () => SERVICES.find(s => s[0] === checked('service')?.value);
-  function pet() {
-    const v = checked('pet')?.value;
-    if (v === undefined) return null;
-    if (v !== 'new') return pets[v];
-    const name = $('#npName').value.trim(), species = $('#npType').value;
-    return name ? { name, species, breed: species } : null;
-  }
+  const service = () => SERVICES.find(s => idOf(s) === checked('service')?.value);
+  const pet = () => PETS.find(p => idOf(p) === checked('pet')?.value) || null;
   const dateOk = () => date.value >= date.min && date.value <= date.max;
-  // A groomer is free if they have no active visit at that date and time
-  const freeGroomers = t => GROOMERS.filter(g => !appts().some(a => a.groomer === g && a.date === date.value && a.time === t && ['confirmed', 'pending'].includes(a.status)));
-  const petBusy = t => appts().some(a => a.pet === pet()?.name && a.date === date.value && a.time === t && ['confirmed', 'pending'].includes(a.status));
+  const freeGroomers = t => GROOMERS.filter(g => !busy.some(b => b.groomer === g && b.time === t));
+  const petBusy = t => !!pet() && myPets.some(b => b.pet === idOf(pet()) && b.time === t);
   const available = t => {
-    const free = freeGroomers(t), g = $('#groomer').value;
-    return dateOk() && at(date.value, t) > new Date() && !petBusy(t) && (g ? free.includes(g) : free.length > 0);
+    const g = $('#groomer').value;
+    return dateOk() && at(date.value, t) > new Date() && !petBusy(t) && (g ? freeGroomers(t).includes(g) : freeGroomers(t).length > 0);
   };
 
   function render() {
@@ -82,41 +72,93 @@
     $('#slots').innerHTML = SLOTS.map(t => `<button type="button" class="slot ${t === time ? 'on' : ''}" data-t="${t}" aria-pressed="${t === time}" ${available(t) ? '' : 'disabled'}>${fmtTime(t)}</button>`).join('');
     $('#slotHint').textContent = !dateOk() ? 'Choose a date within the next 60 days.' : SLOTS.some(available) ? '' : 'No times left on this day. Try another date or groomer.';
     const s = service(), p = pet(), pay = checked('pay').value;
-    $('#newPet').hidden = checked('pet')?.value !== 'new';
     $('#payHint').hidden = pay !== 'Online';
-    $('#oService').textContent = s ? s[0] : '—';
+    $('#oService').textContent = s ? s.name : '—';
     $('#oPet').textContent = p ? p.name : '—';
     $('#oWhen').textContent = time ? `${fmtDate(date.value)}, ${fmtTime(time)}` : '—';
     $('#oGroomer').textContent = $('#groomer').value || 'No preference';
     $('#oPay').textContent = pay;
-    $('#oTotal').textContent = `${s ? s[1] : 0} EGP`;
+    $('#oTotal').textContent = `${s ? Number(s.price).toLocaleString('en-US') : 0} EGP`;
+  }
+
+  async function loadAvailability() {
+    if (!dateOk()) { busy = []; myPets = []; return render(); }
+    const r = await api('/api/appointments/availability?date=' + encodeURIComponent(date.value));
+    if (r.status === 401) return sessionExpired();
+    if (r.ok) { SLOTS = r.data.slots || SLOTS; busy = r.data.busy || []; myPets = r.data.myPets || []; }
+    else $('#err').textContent = r.data.message || 'Could not load available times.';
+    render();
+  }
+
+  function sessionExpired() {
+    $('#app').hidden = true; $('#gate').hidden = false;
+    $('#gate h2').textContent = 'Your session has expired';
+  }
+
+  /* Load services + pets from the API */
+  async function init() {
+    const [sr, pr] = await Promise.all([api('/api/services?available=true'), api('/api/pets')]);
+    if (sr.status === 401 || pr.status === 401) return sessionExpired();
+
+    SERVICES = sr.ok ? listOf(sr.data, 'services') : [];
+    PETS = pr.ok ? listOf(pr.data, 'pets') : [];
+
+    const wanted = params.get('serviceId') || '';
+    const wantedName = params.get('service') || '';
+    $('#services').innerHTML = SERVICES.length ? SERVICES.map(s => {
+      const on = wanted ? idOf(s) === wanted : s.name === wantedName;
+      return `<label><input type="radio" name="service" value="${esc(idOf(s))}" ${on ? 'checked' : ''}><span class="svc"><img src="${esc(imgSrc(s.image))}" alt=""><b>${esc(s.name)}</b><small>${Number(s.price).toLocaleString('en-US')} EGP</small></span></label>`;
+    }).join('') : `<p class="hint">${sr.ok ? 'No services are available right now.' : esc(sr.data.message || 'Could not load services.')}</p>`;
+
+    const wantedPet = params.get('petId') || '', wantedPetName = params.get('pet') || '';
+    $('#pets').innerHTML = PETS.map(p => {
+      const on = wantedPet ? idOf(p) === wantedPet : p.name === wantedPetName;
+      return `<label><input type="radio" name="pet" value="${esc(idOf(p))}" ${on ? 'checked' : ''}><span>${petIcon(p)} ${esc(p.name)}</span></label>`;
+    }).join('') + `<a class="hint" href="my-pets.html">${PETS.length ? '+ Add another pet' : (pr.ok ? 'You have no pets yet. Add one in My Pets first.' : esc(pr.data.message || 'Could not load your pets.'))}</a>`;
+
+    $('#groomer').innerHTML = '<option value="">No preference</option>';
+    const meta = await api('/api/appointments/availability?date=' + plus(1));
+    if (meta.ok) { SLOTS = meta.data.slots; GROOMERS = meta.data.groomers; }
+    $('#groomer').innerHTML += GROOMERS.map(g => `<option>${esc(g)}</option>`).join('');
+
+    date.min = plus(0); date.max = plus(60);
+    date.value = SLOTS.some(t => at(plus(0), t) > new Date()) ? plus(0) : plus(1);
+    await loadAvailability();
   }
 
   $('#slots').addEventListener('click', e => {
     const b = e.target.closest('.slot');
     if (b && !b.disabled) { time = b.dataset.t; $('#err').textContent = ''; render(); $(`[data-t="${time}"]`).focus(); }
   });
+  date.addEventListener('change', () => { time = ''; $('#err').textContent = ''; loadAvailability(); });
   $('#app').addEventListener('input', () => { $('#err').textContent = ''; render(); });
-  $('#app').addEventListener('change', render);
+  $('#app').addEventListener('change', e => { if (e.target !== date) render(); });
 
-  $('#app').addEventListener('submit', e => {
+  $('#app').addEventListener('submit', async e => {
     e.preventDefault();
     const s = service(), p = pet();
-    const missing = !s ? 'Choose a service.' : !p ? 'Choose a pet or enter its name.' : !time || !available(time) ? 'Pick an available time.' : '';
+    const missing = !s ? 'Choose a service.' : !p ? 'Choose a pet.' : !time || !available(time) ? 'Pick an available time.' : '';
     if (missing) { $('#err').textContent = missing; render(); return; }
-    const groomer = $('#groomer').value || freeGroomers(time)[0];
-    const list = appts();
-    list.push({
-      id: Date.now(), service: s[0], pet: p.name, breed: p.breed || p.species, icon: ICON[p.species] || ICON.Other,
-      groomer, date: date.value, time, price: s[1], status: 'pending',
-      notes: $('#notes').value.trim(), payment: checked('pay').value
+
+    const btn = $('#app button[type="submit"]');
+    btn.disabled = true;
+    const r = await api('/api/appointments', {
+      method: 'POST',
+      body: { service: idOf(s), pet: idOf(p), appointmentDate: date.value, appointmentTime: time, groomer: $('#groomer').value, notes: $('#notes').value.trim(), payment: checked('pay').value }
     });
-    try { localStorage.setItem(apptKey, JSON.stringify(list)); }
-    catch { $('#err').textContent = 'Your booking could not be saved. Check that browser storage is allowed.'; return; }
-    $('#doneText').textContent = `${s[0]} for ${p.name} on ${fmtDate(date.value)} at ${fmtTime(time)} with ${groomer}. We will confirm it shortly.`;
+    btn.disabled = false;
+
+    if (r.status === 401) return sessionExpired();
+    if (!r.ok) {
+      $('#err').textContent = r.data.message || 'Your booking could not be saved. Please try again.';
+      if (r.status === 409) loadAvailability();   // someone took the slot: refresh the times
+      return;
+    }
+    const a = r.data.appointment || {};
+    $('#doneText').textContent = `${s.name} for ${p.name} on ${fmtDate(date.value)} at ${fmtTime(time)} with ${a.groomer || 'our team'}. We will confirm it shortly.`;
     $('#app').hidden = true; $('#done').hidden = false;
     scrollTo(0, 0); $('#doneTitle').focus({ preventScroll: true });
   });
 
-  render();
+  init();
 })();
