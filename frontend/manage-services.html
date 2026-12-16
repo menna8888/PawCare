@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Services – PawCare</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pawcare-theme')||'light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/my-appointments.css">
+<link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div class="wrap">
+    <nav class="util" aria-label="Account">
+      <span id="hello"></span><a href="login.html" id="authLink">Log In</a><a href="my-pets.html">My Pets</a>
+      <a href="my-appointments.html">My Appointments</a><a href="my-account.html">My Account</a>
+      <a href="manage-services.html" id="manageLink" aria-current="page">Manage Services</a>
+    </nav>
+    <div class="main-nav">
+      <a href="index.html" class="logo">PawCare</a>
+      <nav aria-label="Main"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="services.html" aria-current="page">Services</a><a href="pet-care-guide.html">Care Guide</a><a href="index.html#contact">Contact</a></nav>
+      <a href="booking.html" class="btn-white">Book Now</a>
+    </div>
+    <div class="hero-text">
+      <h1>Manage Services</h1>
+      <p>Add, edit and remove the services PawCare offers.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gateLogin" class="gate" hidden>
+    <div class="gate-card"><h2>You need to log in first</h2><p>Only administrators can manage services.</p><a class="btn-dark" href="login.html">Log in</a></div>
+  </section>
+  <section id="gateDenied" class="gate" hidden>
+    <div class="gate-card"><h2>Admins only</h2><p>Your account is not allowed to manage services.</p><a class="btn-dark" href="services.html">Back to services</a></div>
+  </section>
+  <section id="gateError" class="gate" hidden>
+    <div class="gate-card"><h2>Admin check unavailable</h2><p id="gateErrorText"></p><a class="btn-dark" href="services.html">Back to services</a></div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="m-stats" aria-label="Summary">
+      <div class="stat"><b id="sTotal">0</b><span>Total services</span></div>
+      <div class="stat"><b id="sOn">0</b><span>Available</span></div>
+      <div class="stat"><b id="sOff">0</b><span>Unavailable</span></div>
+    </section>
+    <section class="toolbar">
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search by name or category" aria-label="Search services">
+        <select id="catFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+      </div>
+      <button type="button" class="btn-dark" id="addBtn">Add service</button>
+    </section>
+    <div class="table-wrap">
+      <table class="manage">
+        <thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <a href="index.html" class="logo dark-text">PawCare</a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="index.html#about">About Us</a></li></ul>
+    <ul><li><a href="#">Contact Us</a></li><li><a href="#">Locations</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul>
+    <ul><li><b>Contact Info</b></li><li>+20 123 456 789</li><li>Alexandria, Egypt</li></ul>
+  </div>
+  <div class="copy"><div class="wrap">© 2026 PawCare. All Rights Reserved.</div></div>
+</footer>
+</div>
+
+<button id="theme" class="theme" aria-label="Toggle dark mode">🌙</button>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <h2 id="formTitle">Add service</h2>
+    <form id="svcForm" novalidate>
+      <label for="fName">Name</label><input class="field" id="fName" maxlength="80">
+      <label for="fCategory">Category</label><input class="field" id="fCategory" list="catList" maxlength="50"><datalist id="catList"></datalist>
+      <label for="fDescription">Description</label><textarea class="field" id="fDescription" maxlength="1000"></textarea>
+      <div class="two">
+        <div><label for="fPrice">Price (EGP)</label><input class="field" id="fPrice" type="number" min="1" step="any"></div>
+        <div><label for="fDuration">Duration (minutes)</label><input class="field" id="fDuration" type="number" min="5" max="600" step="1"></div>
+      </div>
+      <label for="fImage">Image (optional)</label><input class="field" id="fImage" placeholder="assets/images/svc1.jpg" maxlength="300">
+      <label class="check"><input type="checkbox" id="fAvailable" checked> Available for booking</label>
+      <p class="err" id="formErr" role="alert"></p>
+      <div class="acts"><button type="button" id="cancelBtn">Cancel</button><button type="submit" class="primary" id="saveBtn">Save</button></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="confirm" hidden>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Delete service</h2>
+    <p id="confirmText"></p>
+    <p class="err" id="confirmErr" role="alert"></p>
+    <div class="acts"><button type="button" id="confirmNo">Keep it</button><button type="button" class="primary" id="confirmYes">Delete</button></div>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/services-common.js"></script>
+<script src="js/manage-services.js"></script>
+<script src="js/session-ui.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>

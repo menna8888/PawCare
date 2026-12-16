@@ -1,18 +1,29 @@
-// Use AFTER `protect`. Only admins may add / edit / delete services.
-// Admins = the emails listed in ADMIN_EMAILS (comma separated) in .env.
-// SECURE BY DEFAULT: if ADMIN_EMAILS is empty nobody can change services,
-// because signup is open to everyone and "any logged-in user" would mean "anyone".
-function adminOnly(req, res, next) {
+// Member 6: يحمي عمليات إدارة الخدمات (إضافة / تعديل / حذف) من المستخدم العادي.
+// يشتغل بعد middleware "protect" بتاع Member 1 (اللي بيحط المستخدم في req.user).
+//
+// المستخدم يعتبر Admin لو:
+//   1) الإيميل بتاعه موجود في ADMIN_EMAILS جوه ملف .env  (مثال: ADMIN_EMAILS=admin@pawcare.com,other@mail.com)
+//   2) أو لو الـ User model فيه حقل role وقيمته 'admin'  (اختياري)
+function isAdmin(user) {
+    if (!user) return false;
+    if (user.role === 'admin') return true;
+
     const admins = (process.env.ADMIN_EMAILS || '')
         .split(',')
-        .map((e) => e.trim().toLowerCase())
+        .map((email) => email.trim().toLowerCase())
         .filter(Boolean);
 
-    // req.user comes from the database (see protect), not from the token payload.
-    if (!admins.includes(String(req.user.email).toLowerCase())) {
-        return res.status(403).json({ message: 'Only admins can manage services' });
+    return admins.includes(String(user.email || '').toLowerCase());
+}
+
+function adminOnly(req, res, next) {
+    if (!req.user) {
+        return res.status(401).json({ message: 'Not authorized, please log in first' });
+    }
+    if (!isAdmin(req.user)) {
+        return res.status(403).json({ message: 'Admins only: you are not allowed to manage services' });
     }
     next();
 }
 
-module.exports = { adminOnly };
+module.exports = { adminOnly, isAdmin };
